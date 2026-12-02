@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 – Introduction to Business Communication</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f0c29;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── SLIDE WRAPPER ── */
+  #slideshow {
+    width: 960px;
+    max-width: 98vw;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    animation: fadeIn 0.5s ease;
+    min-height: 520px;
+    border-radius: 18px;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── THEMES per slide ── */
+  .theme-purple  { background: linear-gradient(135deg, #1a0533 0%, #4a1080 100%); border: 1px solid #7c3aed55; }
+  .theme-blue    { background: linear-gradient(135deg, #0c1445 0%, #1e40af 100%); border: 1px solid #3b82f655; }
+  .theme-teal    { background: linear-gradient(135deg, #032b2b 0%, #0f766e 100%); border: 1px solid #14b8a655; }
+  .theme-orange  { background: linear-gradient(135deg, #2b1200 0%, #c2410c 100%); border: 1px solid #f9731655; }
+  .theme-green   { background: linear-gradient(135deg, #052e16 0%, #15803d 100%); border: 1px solid #22c55e55; }
+  .theme-indigo  { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%); border: 1px solid #818cf855; }
+  .theme-pink    { background: linear-gradient(135deg, #3b0a2a 0%, #9d174d 100%); border: 1px solid #f43f5e55; }
+  .theme-dark    { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border: 1px solid #37415155; }
+  .theme-quiz    { background: linear-gradient(135deg, #0c0a1e 0%, #312e81 100%); border: 1px solid #6366f155; }
+
+  /* ── TYPOGRAPHY ── */
+  .label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: #a78bfa; font-weight: 700; margin-bottom: 10px;
+  }
+  .slide-title {
+    font-size: 38px; font-weight: 800; line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .slide-subtitle {
+    font-size: 18px; color: #cbd5e1; margin-bottom: 24px; line-height: 1.5;
+  }
+  h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #fde68a; }
+  p  { font-size: 15px; line-height: 1.7; color: #e2e8f0; }
+
+  /* ── CARDS ── */
+  .cards { display: grid; gap: 14px; }
+  .cards.col2 { grid-template-columns: 1fr 1fr; }
+  .cards.col3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .card .icon { font-size: 28px; margin-bottom: 8px; }
+  .card h4 { font-size: 14px; font-weight: 700; color: #fde68a; margin-bottom: 6px; }
+  .card p  { font-size: 13px; color: #cbd5e1; }
+
+  /* ── PROCESS STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 12px 16px;
+  }
+  .step-num {
+    min-width: 32px; height: 32px; border-radius: 50%;
+    background: #7c3aed; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .step-content h4 { font-size: 14px; font-weight: 700; color: #a5f3fc; }
+  .step-content p  { font-size: 13px; color: #cbd5e1; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: rgba(99,102,241,0.2);
+    border-left: 4px solid #818cf8;
+    border-radius: 8px; padding: 14px 18px; margin-top: 12px;
+    font-size: 14px; color: #e0e7ff; font-style: italic;
+  }
+
+  /* ── PILL BADGES ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 13px; font-weight: 600;
+  }
+
+  /* ── BIG QUOTE ── */
+  .big-question {
+    font-size: 48px; font-weight: 900; text-align: center;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th { background: rgba(99,102,241,0.3); padding: 10px 14px; font-size: 13px; text-align: left; }
+  td { padding: 9px 14px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; }
+  tr:hover td { background: rgba(255,255,255,0.05); }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    width: 960px; max-width: 98vw;
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 4px; margin-bottom: 10px; overflow: hidden;
+  }
+  #progress-fill {
+    height: 100%; background: linear-gradient(90deg, #7c3aed, #3b82f6);
+    border-radius: 4px; transition: width 0.4s;
+  }
+
+  /* ── NAV ── */
+  #nav {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 960px; max-width: 98vw;
+    margin-top: 14px;
+  }
+  .btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; border-radius: 8px; padding: 10px 24px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.2); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  #slide-counter {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 6px 16px;
+  }
+  #slide-counter .pg-icon { font-size: 18px; }
+  #slide-counter .pg-text { font-size: 13px; color: #cbd5e1; font-weight: 600; letter-spacing: 0.5px; }
+  #slide-counter .pg-dots { display: flex; gap: 4px; align-items: center; }
+  #slide-counter .pg-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); transition: background 0.3s;
+  }
+  #slide-counter .pg-dot.active { background: #818cf8; width: 18px; border-radius: 4px; }
+
+  /* ── SPEAKER ICON ── */
+  .speaker-badge {
+    position: absolute; bottom: 16px; right: 20px;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 6px 12px; pointer-events: none;
+  }
+  .speaker-badge svg { width: 32px; height: 32px; }
+  .speaker-badge span { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.3; }
+
+  /* ── QUIZ STYLES ── */
+  .quiz-question { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #e2e8f0; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 14px 18px;
+    cursor: pointer; font-size: 14px; color: #e2e8f0;
+    transition: all 0.2s; display: flex; align-items: center; gap: 12px;
+  }
+  .quiz-option:hover { background: rgba(99,102,241,0.25); border-color: #818cf8; }
+  .quiz-option.correct { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #bbf7d0; }
+  .quiz-option.wrong   { background: rgba(239,68,68,0.2);  border-color: #ef4444; color: #fecaca; }
+  .quiz-option.disabled { pointer-events: none; }
+  .option-letter {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .quiz-feedback {
+    margin-top: 14px; padding: 12px 16px; border-radius: 8px;
+    font-size: 14px; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #bbf7d0; }
+  .quiz-feedback.wrong-fb   { background: rgba(239,68,68,0.15);  border: 1px solid #ef4444; color: #fecaca; }
+
+  #quiz-score-screen {
+    text-align: center; padding: 40px;
+  }
+  .score-circle {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: conic-gradient(#22c55e var(--pct), rgba(255,255,255,0.1) 0);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .score-inner {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: #1e1b4b;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-num { font-size: 36px; font-weight: 900; color: #22c55e; }
+  .score-label { font-size: 12px; color: #94a3b8; }
+  .score-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .score-msg   { font-size: 15px; color: #94a3b8; margin-bottom: 24px; }
+  .btn-restart {
+    background: linear-gradient(90deg, #7c3aed, #3b82f6);
+    border: none; color: #fff; border-radius: 10px;
+    padding: 12px 32px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-restart:hover { opacity: 0.85; }
+
+  .quiz-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+  .q-counter { font-size: 13px; color: #94a3b8; }
+
+  /* decorative blob */
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    opacity: 0.18; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<div id="slideshow">
+
+  <!-- ═══════════════════════════════════ SLIDE 1 ═══ -->
+  <div class="slide theme-purple active">
+    <div class="blob" style="width:300px;height:300px;background:#7c3aed;top:-80px;right:-60px;"></div>
+    <!-- Public Speaking Badge -->
+    <div class="speaker-badge">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- person body -->
+        <circle cx="32" cy="12" r="7" fill="#a78bfa"/>
+        <path d="M20 38 Q20 26 32 26 Q44 26 44 38 L44 44 L20 44 Z" fill="#7c3aed"/>
+        <!-- podium -->
+        <rect x="22" y="44" width="20" height="3" rx="1.5" fill="#6d28d9"/>
+        <rect x="26" y="47" width="12" height="10" rx="1" fill="#5b21b6"/>
+        <!-- microphone stand -->
+        <line x1="32" y1="30" x2="32" y2="36" stroke="#c4b5fd" stroke-width="2"/>
+        <ellipse cx="32" cy="29" rx="3" ry="4" fill="#c4b5fd" opacity="0.9"/>
+        <!-- sound waves -->
+        <path d="M10 22 Q6 28 10 34" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M6 18 Q0 28 6 38" stroke="#818cf8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+        <path d="M54 22 Q58 28 54 34" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M58 18 Q64 28 58 38" stroke="#818cf8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+      </svg>
+      <span>Business<br>Communication</span>
+    </div>
+    <div class="label">Chapter 1</div>
+    <div class="slide-title" style="font-size:44px;">Introduction to<br>Business Communication</div>
+    <div class="slide-subtitle">Understanding how we share meaning in the world of business</div>
+    <div class="pills">
+      <span class="pill">📡 Communication Process</span>
+      <span class="pill">🔄 Models</span>
+      <span class="pill">🗣️ Types</span>
+      <span class="pill">💼 Business Importance</span>
+    </div>
+    <div class="highlight" style="margin-top:28px;">💡 By the end of this chapter, you will understand the fundamentals of communication and why it matters in business.</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 2 ═══ -->
+  <div class="slide theme-blue">
+    <div class="blob" style="width:280px;height:280px;background:#3b82f6;bottom:-60px;right:-40px;"></div>
+    <div class="label">Definition</div>
+    <div class="big-question">What is Communication?</div>
+    <div class="cards col2">
+      <div class="card">
+        <div class="icon">📤</div>
+        <h4>Official Definition</h4>
+        <p>The process by which a person, group or organisation <strong>(sender)</strong> transmits information <strong>(message)</strong> to another person, group or organisation <strong>(receiver)</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔁</div>
+        <h4>Two-Way Process</h4>
+        <p>Communication is a <strong>two-way</strong> means of sharing thoughts, opinions, and ideas between two or more individuals to build understanding.</p>
+      </div>
+    </div>
+    <div class="highlight">📜 The word <em>'communication'</em> is derived from the Latin word <strong>'communis'</strong>, meaning <strong>common</strong>.</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 3 ═══ -->
+  <div class="slide theme-teal">
+    <div class="label">Expert Perspectives</div>
+    <div class="slide-title">What Do Scholars Say?</div>
+    <div class="cards" style="gap:12px;margin-top:16px;">
+      <div class="card" style="border-left:4px solid #2dd4bf;">
+        <h4>🎓 S.P. Robbins</h4>
+        <p><em>"Communication is the transference and understanding of meaning."</em></p>
+      </div>
+      <div class="card" style="border-left:4px solid #2dd4bf;">
+        <h4>🎓 Moorhead & Griffin</h4>
+        <p><em>"Communication is the process in which two parties exchange information and share meaning."</em></p>
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <p style="margin-bottom:10px;">Communication involves:</p>
+      <div class="pills">
+        <span class="pill">💭 Feelings</span>
+        <span class="pill">❤️ Emotions</span>
+        <span class="pill">⭐ Interest</span>
+        <span class="pill">🧪 Experiences</span>
+        <span class="pill">🧭 Attitudes</span>
+        <span class="pill">📋 Information</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 4 ═══ -->
+  <div class="slide theme-orange">
+    <div class="blob" style="width:260px;height:260px;background:#ea580c;top:-80px;left:-60px;"></div>
+    <div class="label">Communication Process</div>
+    <div class="slide-title">The 8 Elements 🔄</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Sender</h4><p>Initiates the communication by encoding a message.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Encoding</h4><p>Transforming the message into a suitable format for transmission.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Message</h4><p>The actual content being communicated — from a sentence to a full presentation.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Channel</h4><p>The medium — email, phone, face-to-face, social media, etc.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#b45309;">5</div><div class="step-content"><h4>Noise</h4><p>Any interference or barrier that distorts or disrupts the message during transmission (physical, psychological, or semantic).</p></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 5 ═══ -->
+  <div class="slide theme-orange">
+    <div class="label">Communication Process (cont.)</div>
+    <div class="slide-title">Elements 6 – 8 🎯</div>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:#ea580c;">6</div><div class="step-content"><h4>Receiver</h4><p>The individual or group for whom the message is intended. They interpret and respond.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#ea580c;">7</div><div class="step-content"><h4>Decoding</h4><p>The receiver interprets meaning from words, images, or non-verbal cues used by the sender.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#ea580c;">8</div><div class="step-content"><h4>Feedback</h4><p>Response from the receiver — validates whether the message was understood as intended.</p></div></div>
+    </div>
+    <div class="highlight">📺 <strong>Example:</strong> TV news anchor (Sender) → broadcasts news (Channel) → viewers (Receiver) → react on social media (Feedback)</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 6 ═══ -->
+  <div class="slide theme-indigo">
+    <div class="blob" style="width:250px;height:250px;background:#4f46e5;bottom:-60px;right:-40px;"></div>
+    <div class="label">Communication Models</div>
+    <div class="slide-title">3 Famous Models 📐</div>
+    <div class="cards col3" style="margin-top:16px;">
+      <div class="card">
+        <div class="icon">➡️</div>
+        <h4>Model 1: Lasswell / Shannon & Weaver</h4>
+        <p>One-way transmission model. Information flows in one direction from sender to receiver.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔵</div>
+        <h4>Model 2: Berlo's S-M-C-R</h4>
+        <p><strong>Source → Message → Channel → Receiver.</strong> Channel linked to 5 senses: sight, hearing, touch, smell, taste.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌀</div>
+        <h4>Model 3: Dance's Helical Spiral</h4>
+        <p>Communication grows like a helix — small at first, expanding with experience and knowledge over time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 7 ═══ -->
+  <div class="slide theme-pink">
+    <div class="blob" style="width:260px;height:260px;background:#9d174d;top:-60px;right:-40px;"></div>
+    <div class="label">Dance's Helical Spiral</div>
+    <div class="slide-title">🌀 Communication Grows Over Time</div>
+    <div class="cards col2" style="margin-top:16px;">
+      <div class="card">
+        <h4>How it works</h4>
+        <p>The helical spring starts small at the bottom and grows bigger as communication progresses — just like human relationships.</p>
+      </div>
+      <div class="card">
+        <h4>Key Insight (1967)</h4>
+        <p>Dance explained how a child learns to communicate and grows. Communication depends on <strong>previous experiences</strong> and activities of the speaker.</p>
+      </div>
+    </div>
+    <div class="highlight">🧒 You know nothing about a person at first — knowledge and communication grow <strong>steadily</strong> as you get to know them better.</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 8 ═══ -->
+  <div class="slide theme-green">
+    <div class="blob" style="width:280px;height:280px;background:#15803d;bottom:-60px;left:-40px;"></div>
+    <div class="label">Types of Communication</div>
+    <div class="slide-title">4 Types of Communication 🗣️</div>
+    <div class="cards col2" style="margin-top:14px;">
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h4>1. Intrapersonal</h4>
+        <p>Communication <strong>within yourself</strong> — self-talk, thinking, feelings. Example: deciding what to eat or wear.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👥</div>
+        <h4>2. Interpersonal</h4>
+        <p>Between <strong>two or more individuals</strong> — builds through time, involves thoughts and feelings.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📢</div>
+        <h4>3. Public Communication</h4>
+        <p>Communication with a <strong>large group</strong>. Example: public speaking, newspaper editorials, billboard ads.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📡</div>
+        <h4>4. Mass Communication</h4>
+        <p>Reaching a <strong>massive audience</strong> through media — TV, radio, internet, newspapers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 9 ═══ -->
+  <div class="slide theme-blue">
+    <div class="label">Principles of Communication</div>
+    <div class="slide-title">4 Core Principles ⚡</div>
+    <div class="cards" style="margin-top:16px;gap:12px;">
+      <div class="card" style="border-left:4px solid #60a5fa;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">🚫</span>
+          <div><h4>Unavoidable</h4><p>Even silence communicates — body language and facial expressions always send a message.</p></div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #60a5fa;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">🔀</span>
+          <div><h4>Operates on Two Levels</h4><p><strong>Content messages</strong> (the topic) + <strong>Relational messages</strong> (how we feel about each other).</p></div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #60a5fa;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">⏮️</span>
+          <div><h4>Irreversible</h4><p>Once said, it cannot be taken back. An apology doesn't erase the words spoken.</p></div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #60a5fa;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">🔗</span>
+          <div><h4>A Process</h4><p>Each message is part of a larger process — not isolated. Meaning depends on context.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 10 ═══ -->
+  <div class="slide theme-teal">
+    <div class="blob" style="width:250px;height:250px;background:#0f766e;top:-60px;right:-40px;"></div>
+    <div class="label">Importance in Business</div>
+    <div class="slide-title">Why Communication Matters 💼</div>
+    <table>
+      <tr><th>Purpose</th><th>How Communication Helps</th></tr>
+      <tr><td>📊 Exchange Information</td><td>Organisations share data with internal & external parties</td></tr>
+      <tr><td>📋 Planning & Execution</td><td>Collect info, prepare plans, disseminate policies</td></tr>
+      <tr><td>🚀 Employee Efficiency</td><td>Explains objectives, rules & directives to employees</td></tr>
+      <tr><td>🎯 Achieving Goals</td><td>Keeps employees conscious and work on track</td></tr>
+      <tr><td>🔍 Solving Problems</td><td>Managers gather info on issues and take action</td></tr>
+      <tr><td>⚖️ Making Decisions</td><td>Collect info from different sources for informed choices</td></tr>
+      <tr><td>🤝 Industrial Relations</td><td>Creates and maintains good worker-management relations</td></tr>
+      <tr><td>📣 Product Publicity</td><td>Better communication = better sales</td></tr>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 11 ═══ -->
+  <div class="slide theme-dark">
+    <div class="label">Chapter Summary</div>
+    <div class="slide-title">What We've Learned ✅</div>
+    <div class="cards col2" style="margin-top:16px;">
+      <div class="card"><h4>📖 Definition</h4><p>Communication = transferring meaning between sender and receiver.</p></div>
+      <div class="card"><h4>🔄 Process</h4><p>8 steps: Sender → Encoding → Message → Channel → Noise → Receiver → Decoding → Feedback</p></div>
+      <div class="card"><h4>📐 3 Models</h4><p>Lasswell/Shannon-Weaver, Berlo's SMCR, Dance's Helical Spiral</p></div>
+      <div class="card"><h4>🗣️ 4 Types</h4><p>Intrapersonal, Interpersonal, Public, Mass Communication</p></div>
+    </div>
+    <div class="highlight" style="text-align:center; font-size:16px; margin-top:20px;">🎉 Ready for the Quiz? Let's test your knowledge! →</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ QUIZ SLIDES ═══ -->
+  <!-- QUIZ 1 -->
+  <div class="slide theme-quiz" id="quiz-slide">
+    <div class="label">📝 Quiz Time!</div>
+    <div id="quiz-container">
+      <!-- dynamically rendered by JS -->
+    </div>
+  </div>
+
+  <!-- SCORE SCREEN (hidden slide) -->
+  <div class="slide theme-quiz" id="score-slide">
+    <div id="quiz-score-screen">
+      <div class="label">🏆 Quiz Complete!</div>
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <div class="score-num" id="score-num">0</div>
+          <div class="score-label">/ 10</div>
+        </div>
+      </div>
+      <div class="score-title" id="score-title">Great Job!</div>
+      <div class="score-msg" id="score-msg">Keep studying to improve!</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-restart" onclick="restartQuiz()">🔄 Try Again</button>
+        <button class="btn-restart" style="background:linear-gradient(90deg,#0f766e,#0891b2);" onclick="goToSlide(0)">📚 Back to Slides</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slideshow -->
+
+<div id="nav">
+  <button class="btn" id="btn-prev" onclick="changeSlide(-1)" disabled>← Prev</button>
+  <div id="slide-counter">
+    <span class="pg-icon">📄</span>
+    <span class="pg-text" id="pg-label">1 / 13</span>
+    <div class="pg-dots" id="pg-dots"></div>
+  </div>
+  <button class="btn" id="btn-next" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<script>
+  // ── SLIDE NAVIGATION ──────────────────────────────
+  const allSlides   = document.querySelectorAll('.slide');
+  const totalSlides = allSlides.length;
+  let current = 0;
+
+  function showSlide(n) {
+    allSlides[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, totalSlides - 1));
+    allSlides[current].classList.add('active');
+
+    document.getElementById('btn-prev').disabled = (current === 0);
+    document.getElementById('btn-next').disabled = (current === totalSlides - 1);
+
+    // update page label
+    document.getElementById('pg-label').textContent = `${current + 1} / ${totalSlides}`;
+
+    // update dots
+    const dots = document.querySelectorAll('.pg-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+    const pct = ((current + 1) / totalSlides) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+
+    // enter quiz mode on slide index 11 (quiz slide)
+    if (current === 11) renderQuestion();
+  }
+
+  function changeSlide(dir) {
+    if (current === 11 && dir === 1) {
+      // block nav from quiz slide — quiz handles its own next
+      return;
+    }
+    showSlide(current + dir);
+  }
+
+  // ── KEYBOARD NAV ──────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft')  changeSlide(-1);
+  });
+
+  // ── QUIZ DATA ─────────────────────────────────────
+  const questions = [
+    {
+      q: "1. What does the Latin word 'communis' mean?",
+      options: ["Message", "Common", "Transfer", "Process"],
+      answer: 1,
+      explanation: "The word 'communication' is derived from Latin 'communis', which means common."
+    },
+    {
+      q: "2. How many elements are there in the communication process?",
+      options: ["5", "6", "7", "8"],
+      answer: 3,
+      explanation: "There are 8 elements: Sender, Encoding, Message, Channel, Noise, Receiver, Decoding, and Feedback."
+    },
+    {
+      q: "3. Which element involves transforming a message into a suitable format for transmission?",
+      options: ["Decoding", "Feedback", "Encoding", "Channel"],
+      answer: 2,
+      explanation: "Encoding involves transforming the message into a format suitable for transmission."
+    },
+    {
+      q: "4. In Berlo's S-M-C-R model, what does 'C' stand for?",
+      options: ["Content", "Channel", "Communication", "Concept"],
+      answer: 1,
+      explanation: "In Berlo's model, S-M-C-R stands for Source, Message, Channel, Receiver."
+    },
+    {
+      q: "5. Dance's Helical Spiral model was introduced in which year?",
+      options: ["1945", "1957", "1967", "1975"],
+      answer: 2,
+      explanation: "Dance introduced his Helical Spiral model in 1967."
+    },
+    {
+      q: "6. Which type of communication takes place within an individual (self-talk)?",
+      options: ["Interpersonal", "Mass Communication", "Public Communication", "Intrapersonal"],
+      answer: 3,
+      explanation: "Intrapersonal communication occurs within an individual — their thoughts, feelings and self-talk."
+    },
+    {
+      q: "7. According to communication principles, which of the following is TRUE?",
+      options: [
+        "Communication can be avoided by staying silent",
+        "Once said, a message can be taken back with an apology",
+        "Communication is irreversible — words cannot be unsaid",
+        "Messages have only one level of meaning"
+      ],
+      answer: 2,
+      explanation: "Communication is irreversible — once something is said, it cannot be taken back, even with an apology."
+    },
+    {
+      q: "8. Which communication model represents communication as a ONE-WAY flow?",
+      options: ["Berlo's S-M-C-R Model", "Dance's Helical Spiral", "Lasswell / Shannon & Weaver Model", "Interpersonal Model"],
+      answer: 2,
+      explanation: "Lasswell and Shannon & Weaver's model is a transmission model — communication flows one-way from sender to receiver."
+    },
+    {
+      q: "9. Public speaking events, newspaper editorials, and billboard ads are examples of which type of communication?",
+      options: ["Intrapersonal", "Interpersonal", "Public Communication", "Mass Communication"],
+      answer: 2,
+      explanation: "These are all forms of Public Communication — communicating with a large group of people."
+    },
+    {
+      q: "10. According to the importance of communication in business, which of the following is a benefit?",
+      options: [
+        "It limits the exchange of information",
+        "It helps in making timely and informed decisions",
+        "It reduces employee efficiency",
+        "It prevents solving problems"
+      ],
+      answer: 1,
+      explanation: "Effective communication helps managers collect information from different sources and make the right decisions."
+    }
+  ];
+
+  let currentQ    = 0;
+  let score       = 0;
+  let answered    = false;
+
+  function renderQuestion() {
+    answered = false;
+    const q = questions[currentQ];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const html = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="label" style="margin:0;">Question ${currentQ + 1} of ${questions.length}</div>
+        <div style="font-size:13px;color:#94a3b8;">Score: ${score} / ${currentQ}</div>
+      </div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options" id="quiz-options">
+        ${q.options.map((opt, i) => `
+          <div class="quiz-option" id="opt-${i}" onclick="selectOption(${i})">
+            <div class="option-letter">${letters[i]}</div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="quiz-nav">
+        <div class="q-counter">
+          ${Array.from({length: questions.length}, (_, i) => 
+            `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 2px;background:${i < currentQ ? '#22c55e' : i === currentQ ? '#818cf8' : 'rgba(255,255,255,0.2)'}"></span>`
+          ).join('')}
+        </div>
+        <button class="btn" id="btn-quiz-next" onclick="nextQuestion()" style="display:none;">
+          ${currentQ === questions.length - 1 ? 'See Results 🏆' : 'Next Question →'}
+        </button>
+      </div>
+    `;
+    document.getElementById('quiz-container').innerHTML = html;
+    document.getElementById('btn-next').disabled = true;
+  }
+
+  function selectOption(selected) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentQ];
+    const opts = document.querySelectorAll('.quiz-option');
+    const fb   = document.getElementById('quiz-feedback');
+
+    opts.forEach(o => o.classList.add('disabled'));
+    opts[q.answer].classList.add('correct');
+
+    if (selected === q.answer) {
+      score++;
+      opts[selected].classList.add('correct');
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.innerHTML = '✅ Correct! ' + q.explanation;
+    } else {
+      opts[selected].classList.add('wrong');
+      fb.className = 'quiz-feedback show wrong-fb';
+      fb.innerHTML = '❌ Incorrect. ' + q.explanation;
+    }
+
+    document.getElementById('btn-quiz-next').style.display = 'block';
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ >= questions.length) {
+      showScore();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function showScore() {
+    allSlides[11].classList.remove('active');
+    allSlides[12].classList.add('active');
+    current = 12;
+
+    const pct = Math.round((score / questions.length) * 100);
+    document.getElementById('score-num').textContent = score;
+    document.getElementById('score-circle').style.setProperty('--pct', pct + '%');
+
+    let title, msg;
+    if (pct >= 90)      { title = '🌟 Outstanding!';    msg = 'You have mastered Chapter 1!'; }
+    else if (pct >= 70) { title = '🎉 Great Job!';      msg = 'Well done! Review a few more concepts.'; }
+    else if (pct >= 50) { title = '👍 Good Effort!';    msg = 'Keep practicing — you can do it!'; }
+    else                { title = '📚 Keep Studying!';  msg = 'Revisit the slides and try again.'; }
+
+    document.getElementById('score-title').textContent = title;
+    document.getElementById('score-msg').textContent   = msg;
+    document.getElementById('btn-next').disabled = true;
+    document.getElementById('btn-prev').disabled = false;
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score    = 0;
+    allSlides[12].classList.remove('active');
+    allSlides[11].classList.add('active');
+    current = 11;
+    document.getElementById('btn-next').disabled = true;
+    document.getElementById('btn-prev').disabled = false;
+    document.getElementById('pg-label').textContent = `12 / ${totalSlides}`;
+    renderQuestion();
+  }
+
+  function goToSlide(n) {
+    currentQ = 0;
+    score    = 0;
+    allSlides[12].classList.remove('active');
+    showSlide(n);
+  }
+
+  // init — build dots
+  (function buildDots() {
+    const container = document.getElementById('pg-dots');
+    for (let i = 0; i < totalSlides; i++) {
+      const d = document.createElement('span');
+      d.className = 'pg-dot' + (i === 0 ? ' active' : '');
+      container.appendChild(d);
+    }
+  })();
+
+  showSlide(0);
+</script>
+</body>
+</html>
